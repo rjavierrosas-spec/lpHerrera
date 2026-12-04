@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Martín Herrera | Asesor financiero independiente</title>
+<meta name="description" content="Martín Herrera, asesor financiero independiente con 12 años de experiencia. Planificación personal, inversiones, seguimiento de cartera y consultoría para PYME.">
+<style>
+:root{
+  --bg:#111; --surface:#1b1b1b; --ink:#fff; --muted:#b4b4b4;
+  --navy:#c9a45c; --navy-d:#b08d45; --tint:#242424; --line:#2e2e2e;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.12;letter-spacing:-.01em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+section{padding:96px 0}
+h2{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:16px}
+.lead{color:var(--muted);max-width:56ch}
+
+/* Header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(17,17,17,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{font-family:var(--serif);font-size:1.25rem;font-weight:600;text-decoration:none}
+nav ul{display:flex;gap:30px;list-style:none;align-items:center}
+nav a{text-decoration:none;font-size:.95rem;color:var(--muted);transition:color .2s}
+nav a:hover{color:var(--ink)}
+nav a.btn{color:#111;padding:10px 20px}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:44px;height:44px;cursor:pointer}
+.menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:18px;height:2px;background:var(--ink);margin:auto;position:relative;transition:transform .25s}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
+.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+
+/* Buttons */
+.btn{display:inline-block;background:var(--navy);color:#111;text-decoration:none;font-weight:600;padding:15px 28px;border-radius:12px;border:1.5px solid var(--navy);transition:background .2s,transform .2s;cursor:pointer;font-size:1rem}
+.btn:hover{background:var(--navy-d)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#111}
+
+/* Hero */
+.hero{padding:150px 0 96px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,6vw,4.6rem);margin-bottom:24px}
+.hero p{color:var(--muted);font-size:1.15rem;max-width:46ch;margin-bottom:34px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.panel{background:var(--tint);border-radius:28px;padding:28px;position:relative}
+.card{background:var(--surface);border-radius:20px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.card small{color:var(--muted);font-size:.85rem}
+.card strong{display:block;font-family:var(--serif);font-size:1.25rem;margin:2px 0 10px}
+.panel svg{width:100%;height:auto;display:block}
+.chip{position:absolute;left:-22px;bottom:34px;background:var(--navy);color:#111;border-radius:16px;padding:14px 18px;font-size:.9rem;line-height:1.35;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.chip b{display:block;font-family:var(--serif);font-size:1.5rem;font-weight:600}
+
+/* Trayectoria */
+.about .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}
+.portrait{background:var(--tint);border-radius:28px;aspect-ratio:4/5;overflow:hidden;display:flex;align-items:flex-end}
+.portrait svg{width:100%;height:auto;display:block}
+.about p{color:var(--muted);margin-bottom:16px;max-width:58ch}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.facts div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.facts b{display:block;font-family:var(--serif);font-size:1.7rem;font-weight:600;color:var(--navy);line-height:1.2}
+.facts span{color:var(--muted);font-size:.92rem}
+
+/* Servicios */
+.head{margin-bottom:48px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.service{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:30px 26px;transition:border-color .25s}
+.service:hover{border-color:var(--navy)}
+.ico{width:52px;height:52px;border-radius:14px;background:var(--tint);display:grid;place-items:center;margin-bottom:22px}
+.ico svg{width:26px;height:26px;stroke:var(--navy);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.service h3{font-size:1.3rem;margin-bottom:10px}
+.service p{color:var(--muted);font-size:.97rem}
+
+/* Por qué */
+.why{background:var(--surface);border-block:1px solid var(--line)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+.reason{border-top:2px solid var(--navy);padding-top:22px}
+.reason h3{font-size:1.45rem;margin-bottom:10px}
+.reason p{color:var(--muted)}
+
+/* Contacto */
+.contact .box{background:var(--navy);color:#111;border-radius:32px;padding:72px 40px;text-align:center}
+.contact h2{color:#111}
+.contact p{color:#2a2417;max-width:48ch;margin:0 auto 34px}
+.contact .cta{justify-content:center}
+.contact .btn{background:#111;color:#fff;border-color:#111}
+.contact .btn:hover{background:#2a2a2a}
+.contact .btn.ghost{background:transparent;color:#111;border-color:#111}
+.contact .btn.ghost:hover{background:#111;color:var(--navy)}
+
+/* Footer */
+footer{padding:36px 0 44px;color:var(--muted);font-size:.93rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer ul{display:flex;gap:22px;list-style:none;flex-wrap:wrap}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+
+/* Fade-in */
+.fade{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s ease}
+.fade.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* Responsive */
+@media (max-width:980px){
+  .grid4{grid-template-columns:1fr 1fr}
+  .hero .wrap,.about .wrap{grid-template-columns:1fr;gap:44px}
+  .portrait{max-width:380px}
+  .grid3{grid-template-columns:1fr;gap:32px}
+  .chip{left:14px}
+}
+@media (max-width:760px){
+  section{padding:68px 0}
+  .menu-btn{display:block}
+  nav{position:absolute;top:68px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);display:none;padding:12px 20px 24px}
+  nav.open{display:block}
+  nav ul{flex-direction:column;align-items:stretch;gap:0}
+  nav li a{display:block;padding:14px 0;font-size:1.05rem}
+  nav a.btn{text-align:center;margin-top:10px}
+  .hero{padding:116px 0 64px}
+  .grid4{grid-template-columns:1fr}
+  .contact .box{padding:52px 22px;border-radius:24px}
+  .cta .btn{width:100%;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#inicio">Martín Herrera</a>
+    <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span></button>
+    <nav id="menu" aria-label="Principal">
+      <ul>
+        <li><a href="#trayectoria">Trayectoria</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#por-que">Por qué elegirme</a></li>
+        <li><a class="btn" href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div class="fade">
+      <h1>Decisiones financieras con criterio y a tu medida</h1>
+      <p>Asesoramiento independiente para ordenar tus finanzas, invertir en Argentina y el exterior, y hacer crecer tu patrimonio con un plan claro.</p>
+      <div class="cta">
+        <a class="btn" href="#contacto">Agendar una consulta</a>
+        <a class="btn ghost" href="#servicios">Ver servicios</a>
+      </div>
+    </div>
+    <div class="panel fade" aria-hidden="true">
+      <div class="card">
+        <small>Evolución de tu patrimonio</small>
+        <strong>Plan a largo plazo</strong>
+        <svg viewBox="0 0 320 150" role="img" aria-label="Gráfico ilustrativo">
+          <g stroke="#2e2e2e" stroke-width="1"><path d="M0 30H320M0 75H320M0 120H320"/></g>
+          <path d="M0 125 C40 120 60 105 100 100 S160 80 200 60 S280 30 320 14 L320 150 L0 150Z" fill="#c9a45c" fill-opacity=".14"/>
+          <path d="M0 125 C40 120 60 105 100 100 S160 80 200 60 S280 30 320 14" fill="none" stroke="#c9a45c" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="200" cy="60" r="7" fill="#1b1b1b" stroke="#c9a45c" stroke-width="3"/>
+        </svg>
+      </div>
+      <div class="chip"><b>12 años</b>en el sector financiero</div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="trayectoria">
+  <div class="wrap">
+    <div class="portrait fade" role="img" aria-label="Retrato ilustrativo de Martín Herrera (imagen de ejemplo)">
+      <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="500" fill="#242424"/>
+        <path d="M60 500 C60 410 120 375 200 375 S340 410 340 500Z" fill="#3a3a3a"/>
+        <path d="M168 375 L200 430 L232 375Z" fill="#f2f2f2"/>
+        <path d="M200 430 L190 500 L210 500Z" fill="#c9a45c"/>
+        <rect x="178" y="320" width="44" height="64" rx="18" fill="#d9a98a"/>
+        <ellipse cx="200" cy="245" rx="68" ry="82" fill="#e3b799"/>
+        <path d="M130 235 C124 160 170 142 205 142 C246 142 276 168 270 235 C262 200 244 184 204 184 C164 184 140 200 130 235Z" fill="#5a4c40"/>
+        <ellipse cx="174" cy="250" rx="6" ry="7" fill="#2b2622"/><ellipse cx="226" cy="250" rx="6" ry="7" fill="#2b2622"/>
+        <path d="M178 292 Q200 306 222 292" stroke="#9b6a52" stroke-width="5" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="fade">
+      <h2>Quién es Martín Herrera</h2>
+      <p>Soy asesor financiero independiente. Trabajé durante años dentro de una de las principales entidades del país y hoy acompaño a personas y empresas desde la independencia: sin productos que vender ni metas de una institución, solo tus objetivos.</p>
+      <p>Mi trabajo es traducir un entorno económico cambiante en decisiones concretas, explicadas en lenguaje claro y con seguimiento en el tiempo.</p>
+      <div class="facts">
+        <div><b>12 años</b><span>de experiencia en el sector financiero</span></div>
+        <div><b>Ex Banco Galicia</b><span>formación en banca tradicional</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="servicios">
+  <div class="wrap">
+    <div class="head fade">
+      <h2>Servicios</h2>
+      <p class="lead">Cuatro formas de trabajar juntos, según el momento en que estés.</p>
+    </div>
+    <div class="grid4">
+      <article class="service fade">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-11a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 6.500-7 11-7 11z"/></svg></div>
+        <h3>Planificación financiera personal</h3>
+        <p>Ordenamos ingresos, gastos, ahorro y metas para que cada decisión tenga un objetivo claro.</p>
+      </article>
+      <article class="service fade">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div>
+        <h3>Inversiones en Argentina y exterior</h3>
+        <p>Estrategias diversificadas según tu perfil, tu plazo y tu tolerancia al riesgo.</p>
+      </article>
+      <article class="service fade">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 16v-5M11 16V6M16 16v-8M21 16v-3"/></svg></div>
+        <h3>Seguimiento de cartera</h3>
+        <p>Armado y control de tu cartera, con revisiones periódicas para ajustar cuando haga falta.</p>
+      </article>
+      <article class="service fade">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M10 21v-4h4v4"/></svg></div>
+        <h3>Consultoría para PYME</h3>
+        <p>Análisis financiero y decisiones de inversión para que tu empresa crezca con respaldo.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="por-que">
+  <div class="wrap">
+    <div class="head fade"><h2>Por qué elegirme</h2></div>
+    <div class="grid3">
+      <div class="reason fade">
+        <h3>Independencia real</h3>
+        <p>No represento a ningún banco ni producto. Mi recomendación depende solo de lo que te conviene.</p>
+      </div>
+      <div class="reason fade">
+        <h3>Experiencia que se nota</h3>
+        <p>Doce años en el sector, con paso por la banca tradicional, para entender cómo funcionan las dos caras del mercado.</p>
+      </div>
+      <div class="reason fade">
+        <h3>Trato directo y claro</h3>
+        <p>Hablás conmigo, no con un call center. Explico cada paso sin tecnicismos y te acompaño después de la primera reunión.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <div class="box fade">
+      <h2>Hablemos de tus objetivos</h2>
+      <p>Contame tu situación y vemos juntos por dónde empezar. La primera consulta es para conocernos.</p>
+      <div class="cta">
+        <a class="btn" href="https://wa.me/5491155554444?text=Hola%20Mart%C3%ADn%2C%20quisiera%20hacer%20una%20consulta." target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        <a class="btn ghost" href="mailto:martin@herrerafinanzas.com">Enviar un mail</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="y">2026</span> Martín Herrera · Asesor financiero independiente</span>
+    <ul>
+      <li><a href="#trayectoria">Trayectoria</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+var btn=document.querySelector('.menu-btn'),nav=document.getElementById('menu');
+btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
+nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
+var els=document.querySelectorAll('.fade');
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  els.forEach(function(el,i){el.style.transitionDelay=(i%4)*60+'ms';io.observe(el)});
+}else{els.forEach(function(el){el.classList.add('in')})}
+</script>
+</body>
+</html>
